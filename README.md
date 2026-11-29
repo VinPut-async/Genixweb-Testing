@@ -1,6 +1,6 @@
 # GenixWeb — Official Links & Multi-Theme Portal
 
-Portal sederhana untuk mengumpulkan tautan utama GenixWeb, media sosial, dan komunitas dalam satu halaman. Proyek ini dibuat sebagai landing page dengan beberapa pilihan gaya visual yang bisa diganti langsung dari navbar.
+Portal buatan gw yang sederhana tapi punya 3 tema masing-masing favorit gw tuh ada M3 (Material Design 3) purple lavender, brutalist kontras, dan motion (nah ni buatan gw sendiri banyak error + di liat liat kayak AI Slop 😭🥀)
 
 > **Status proyek:** Template masih dalam tahap penyesuaian. Isi, tautan, identitas visual, dan detail implementasi dapat diubah sebelum dipublikasikan.
 
@@ -83,28 +83,13 @@ Tampilan yang lebih ekspresif dengan elemen dekoratif bergerak, efek transisi, d
 | Link cards | Menyediakan akses ke enam tujuan eksternal |
 | Footer | Menampilkan status pengembangan dan informasi hak cipta |
 
-## Tautan
-
-Daftar tujuan berikut diambil dari tautan yang tertulis di template HTML:
-
-- **GenixWeb Utama** — [https://genixweb.com](https://genixweb.com)
-- **GenixWeb Cuy** — [http://genixweb.cuy](http://genixweb.cuy)
-- **TikTok Official** — [https://www.tiktok.com/@genixweb](https://www.tiktok.com/@genixweb)
-- **Roblox Community** — [https://www.roblox.com/groups/0000000/GenixWeb](https://www.roblox.com/groups/0000000/GenixWeb)
-- **Instagram** — [https://www.instagram.com/genixweb](https://www.instagram.com/genixweb)
-- **Discord Server** — [https://discord.gg/genixweb](https://discord.gg/genixweb)
-
 > Periksa kembali setiap URL sebelum publikasi. Beberapa alamat pada template mungkin masih berupa placeholder atau perlu diganti dengan tautan final.
 
 ## Teknologi
 
-- **HTML5** untuk struktur konten.
-- **CSS3** untuk layout, responsive design, tema, animasi, dan efek visual.
-- **JavaScript** untuk pergantian tema, penyimpanan preferensi, tombol restart, dan pemeriksaan perubahan file.
-- **Google Fonts** untuk keluarga font Outfit, Plus Jakarta Sans, dan Space Mono.
-- **Browser Local Storage** untuk menyimpan tema yang dipilih.
+- **Single Html** So gw habis belajar bikin Single Html jadi di dalam html sudah terdapat CSS dan JS, `index.html` bakalan jadi panjang dan besar size nya
+- Gak perlu Framework JS khusus ya.. (enak tuh jir)
 
-Tidak diperlukan framework JavaScript khusus untuk menjalankan versi dasar template ini.
 
 ## Menjalankan Secara Lokal
 
@@ -115,7 +100,7 @@ Tidak diperlukan framework JavaScript khusus untuk menjalankan versi dasar templ
 
 **Catatan:** fitur auto-reload hanya ditujukan untuk lingkungan pengembangan lokal. Nonaktifkan fitur tersebut sebelum mengunggah halaman ke hosting publik.
 
-## Konfigurasi dan Kustomisasi
+## Konfigurasi dan Kustomisasi (wajib ni kalau gw T_T)
 
 ### Mengubah identitas dan konten
 - Ubah nama portal dan deskripsi pada bagian hero.
@@ -136,23 +121,12 @@ Bagian JavaScript di akhir dokumen mengatur:
 
 Jika nama tema diubah, pastikan nilai pada tombol `data-set-theme`, selector CSS, dan pemetaan label JavaScript tetap konsisten.
 
-## Catatan Pengembangan
+## Lisence
+gw pake **Apache 2.0 Lisence** karna.. emang gitu
 
-Template ini belum harus dianggap sebagai versi final. Sebelum rilis, lakukan pemeriksaan berikut:
-
-- [ ] Pastikan semua tautan mengarah ke akun atau halaman yang benar.
-- [ ] Ganti konten placeholder dengan informasi final.
-- [ ] Periksa tampilan pada layar kecil dan besar.
-- [ ] Uji seluruh tombol pergantian tema.
-- [ ] Pastikan pilihan tema tetap tersimpan setelah halaman dimuat ulang.
-- [ ] Uji tombol restart.
-- [ ] Nonaktifkan auto-reload untuk versi produksi.
-- [ ] Periksa kontras teks, fokus keyboard, dan aksesibilitas tautan.
-- [ ] Tambahkan preview atau screenshot halaman setelah desain final.
-
-## Lisensi
-
-Belum ada ketentuan lisensi yang ditetapkan di dalam template. Tambahkan file atau keterangan lisensi jika proyek akan dibagikan atau digunakan oleh pihak lain.
+>[!tip]
+>ini template buatan gw dan Google studio /w Gemini jadi belum gw atur sepenuhnya
+dan lu tau gak? kalau ni gw pake GPT loh (gak nanya ya udah siapa ngurus 😂)
 
 ---
 
