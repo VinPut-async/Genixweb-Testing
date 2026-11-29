@@ -8,9 +8,9 @@ Portal buatan gw yang sederhana tapi punya 3 tema masing-masing favorit gw tuh a
 
 ## Daftar Isi
 
-- [Tentang Proyek](#tentang-proyek)
-- [Fitur Utama](#fitur-utama)
-- [Pilihan Tema](#pilihan-tema)
+- [Tentang Project Genix](#tentang-project)
+- [Feature Genix](#fitur-genix)
+- [Costume Tema](#pilihan-theme)
 - [Bagian Halaman](#bagian-halaman)
 - [Tautan](#tautan)
 - [Teknologi](#teknologi)
@@ -19,7 +19,7 @@ Portal buatan gw yang sederhana tapi punya 3 tema masing-masing favorit gw tuh a
 - [Catatan Pengembangan](#catatan-pengembangan)
 - [Lisensi](#lisensi)
 
-## Tentang Proyek
+## Tentang Project
 
 **GenixWeb Hub** adalah halaman pusat tautan yang mengarahkan pengunjung ke website utama, portal komunitas, akun media sosial, serta grup Roblox dan Discord.
 
@@ -29,7 +29,7 @@ Fokus utama template ini adalah:
 - Menjaga layout tetap responsif untuk layar desktop maupun perangkat mobile.
 - Menyediakan struktur HTML, CSS, dan JavaScript dalam satu berkas agar mudah diedit.
 
-## Fitur Utama
+## Fitur genix
 
 - **Multi-theme switcher** — pengunjung dapat berpindah antara Material Design 3, Brutalist, dan Motion Graphic.
 - **Penyimpanan tema** — pilihan tema disimpan melalui `localStorage`, sehingga pilihan terakhir dapat digunakan kembali saat halaman dibuka.
@@ -40,11 +40,11 @@ Fokus utama template ini adalah:
 - **Status auto-reload** — menampilkan status pemeriksaan perubahan berkas ketika dijalankan melalui localhost.
 - **Responsive layout** — tata letak menyesuaikan ukuran layar, termasuk perubahan susunan hero pada layar yang lebih sempit.
 
-## Pilihan Tema
+## Pilihan Theme
 
 ### 1. Material Design 3
 
-Tampilan dengan sudut membulat, permukaan lembut, bayangan ringan, dan warna bernuansa Material.
+Tampilan dengan sudut membulat, permukaan lembut, bayangan ringan, dan warna bernuansa Material kayak android pada umumnya gw suka ini.
 
 | Token | Nilai awal |
 |---|---|
@@ -56,7 +56,7 @@ Tampilan dengan sudut membulat, permukaan lembut, bayangan ringan, dan warna ber
 
 ### 2. Brutalist
 
-Tampilan dengan kontras tinggi, garis tepi tebal, sudut kotak, dan bayangan keras. Tema ini memakai warna cerah agar elemen halaman terlihat tegas.
+Tampilan dengan kontras tinggi, garis tepi tebal, sudut kotak, dan bayangan keras. Tema ini memakai warna cerah agar elemen halaman terlihat tegas dan bikin gacor brutal.
 
 | Token | Nilai awal |
 |---|---|
@@ -68,7 +68,7 @@ Tampilan dengan kontras tinggi, garis tepi tebal, sudut kotak, dan bayangan kera
 
 ### 3. Motion Graphic
 
-Tampilan yang lebih ekspresif dengan elemen dekoratif bergerak, efek transisi, dan latar berbentuk orb. Tema ini ditujukan untuk memberi kesan lebih dinamis.
+Tampilan yang lebih ekspresif dengan elemen dekoratif bergerak, efek transisi, dan latar berbentuk orb. Tema ini ditujukan untuk memberi kesan lebih dinamis. dan ciri ciri AI Slop 
 
 > Nilai warna, radius, bayangan, font, dan kecepatan transisi tiap tema dikelola menggunakan CSS custom properties.
 
