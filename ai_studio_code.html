@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="material">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenixWeb — Official Links & Multi-Theme Portal</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. KONFIGURASI WARNA & TEMA (UBAH WARNA DI SINI)
+       ===================================================================== */
+
+    /* TEMA 1: MATERIAL DESIGN 3 */
+    :root,
+    [data-theme="material"] {
+      --bg-page: #FEF7FF;
+      --bg-surface: #F3EDF7;
+      --bg-card: #FFFFFF;
+      --text-main: #1D1B20;
+      --text-muted: #49454F;
+      --primary: #6750A4;
+      --on-primary: #FFFFFF;
+      --secondary-container: #E8DEF8;
+      --on-secondary: #1D192B;
+      --accent: #7D5260;
+
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-lg: 28px;
+      --radius-md: 16px;
+      --radius-btn: 999px;
+
+      --border-style: 1px solid #CAC4D0;
+      --shadow-card: 0px 2px 6px rgba(0, 0, 0, 0.06), 0px 1px 2px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0px 10px 26px rgba(103, 80, 164, 0.18);
+      --transition-speed: 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* TEMA 2: BRUTALIST */
+    [data-theme="brutalist"] {
+      --bg-page: #FFDE59;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-main: #000000;
+      --text-muted: #222222;
+      --primary: #FF5757;
+      --on-primary: #000000;
+      --secondary-container: #7ED957;
+      --on-secondary: #000000;
+      --accent: #5CE1E6;
+
+      --font-heading: 'Space Mono', monospace;
+      --font-body: 'Space Mono', monospace;
+
+      --radius-lg: 0px;
+      --radius-md: 0px;
+      --radius-btn: 0px;
+
+      --border-style: 3px solid #000000;
+      --shadow-card: 6px 6px 0px #000000;
+      --shadow-hover: 10px 10px 0px #000000;
+      --transition-speed: 0.1s linear;
+    }
+
+    /* TEMA 3: MOTION GRAPHIC */
+    [data-theme="motion"] {
+      --bg-page: #07070E;
+      --bg-surface: rgba(255, 255, 255, 0.04);
+      --bg-card: rgba(20, 20, 38, 0.65);
+      --text-main: #F8F9FA;
+      --text-muted: #A0A3BD;
+      --primary: #00F5D4;
+      --on-primary: #07070E;
+      --secondary-container: rgba(155, 93, 229, 0.25);
+      --on-secondary: #E0AAFF;
+      --accent: #F15BB5;
+
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-btn: 14px;
+
+      --border-style: 1px solid rgba(255, 255, 255, 0.14);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 0 28px rgba(0, 245, 212, 0.35);
+      --transition-speed: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+       2. BASE & LAYOUT
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      position: relative;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =====================================================================
+       3. DEKORASI KHUSUS TEMA MOTION GRAPHIC
+       ===================================================================== */
+    .motion-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    [data-theme="motion"] .motion-bg {
+      display: block;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 420px; height: 420px; background: #9B5DE5; top: -100px; left: -100px; }
+    .orb-2 { width: 380px; height: 380px; background: #00F5D4; bottom: -80px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 260px; height: 260px; background: #F15BB5; top: 40%; left: 55%; animation-duration: 16s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, -40px) scale(1.15); }
+      100% { transform: translate(-40px, 50px) scale(0.95); }
+    }
+
+    /* =====================================================================
+       4. NAVBAR, THEME SWITCHER & TOMBOL RESTART
+       ===================================================================== */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: var(--border-style);
+      border-radius: var(--radius-lg);
+      padding: 12px 24px;
+      box-shadow: var(--shadow-card);
+      transition: all var(--transition-speed);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: var(--radius-btn);
+      border: 2px solid var(--text-main);
+    }
+
+    [data-theme="motion"] .brand-dot {
+      border: none;
+      box-shadow: 0 0 12px var(--primary);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-btn);
+      border: var(--border-style);
+    }
+
+    .theme-btn, .restart-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 8px 14px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: var(--radius-btn);
+      transition: all var(--transition-speed);
+    }
+
+    .theme-btn:hover {
+      color: var(--text-main);
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="brutalist"] .theme-btn.active {
+      border: 2px solid #000000;
+      box-shadow: 3px 3px 0px #000000;
+    }
+
+    /* Tombol Manual Restart / Reset */
+    .restart-btn {
+      background: var(--secondary-container);
+      color: var(--on-secondary);
+      border: var(--border-style);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .restart-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       5. HERO SECTION
+       ===================================================================== */
+    .hero {
+      padding: 48px 0 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--secondary-container);
+      color: var(--on-secondary);
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: var(--border-style);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="motion"] .hero h1 span {
+      background: linear-gradient(90deg, #00F5D4, #F15BB5, #9B5DE5, #00F5D4);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 200% center; }
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: all var(--transition-speed);
+      border: var(--border-style);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    [data-theme="brutalist"] .btn-primary:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px #000;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-container);
+      color: var(--on-secondary);
+    }
+
+    .hero-visual {
+      background: var(--bg-card);
+      border: var(--border-style);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: all var(--transition-speed);
+    }
+
+    [data-theme="motion"] .hero-visual {
+      backdrop-filter: blur(16px);
+      animation: kineticFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes kineticFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: var(--border-style);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box:last-child { margin-bottom: 0; }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    /* =====================================================================
+       6. MARQUEE TICKER
+       ===================================================================== */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--secondary-container);
+      color: var(--on-secondary);
+      border-top: var(--border-style);
+      border-bottom: var(--border-style);
+      padding: 12px 0;
+      margin: 24px 0 48px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      animation: marqueeScroll 20s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       7. 6 LINK CARDS SECTION (MEDSOS, GAME, WEBSITE RESMI)
+       ===================================================================== */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: var(--border-style);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      transition: all var(--transition-speed);
+      cursor: pointer;
+    }
+
+    .link-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    [data-theme="brutalist"] .link-card:hover {
+      background: var(--accent);
+    }
+
+    [data-theme="brutalist"] .link-card:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px #000;
+    }
+
+    [data-theme="motion"] .link-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--secondary-container);
+      color: var(--on-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-style);
+      transition: transform var(--transition-speed);
+    }
+
+    .link-card:hover .card-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--bg-surface);
+      border: var(--border-style);
+      color: var(--text-muted);
+    }
+
+    .link-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .link-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: var(--border-style);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [data-theme="brutalist"] .card-footer {
+      color: #000000;
+    }
+
+    /* =====================================================================
+       8. STATUS BAR AUTO-RELOAD & FOOTER
+       ===================================================================== */
+    .dev-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-btn);
+      background: var(--bg-surface);
+      border: var(--border-style);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: var(--border-style);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .navbar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs Khusus Tema Motion Graphic -->
+  <div class="motion-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="https://genixweb.com" class="brand" target="_blank" rel="noopener noreferrer">
+          <span class="brand-dot"></span>
+          <span>genixweb.com</span>
+        </a>
+
+        <div class="nav-actions">
+          <!-- Pengganti 3 Tema -->
+          <div class="theme-switcher" role="group" aria-label="Pilih Tema">
+            <button class="theme-btn active" data-set-theme="material">Material 3</button>
+            <button class="theme-btn" data-set-theme="brutalist">Brutalist</button>
+            <button class="theme-btn" data-set-theme="motion">Motion</button>
+          </div>
+
+          <!-- Tombol Manual Restart / Hard Reset -->
+          <button class="restart-btn" id="manual-restart" title="Restart halaman & reset cache tema">
+            ↻ Restart
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge" id="theme-label">Mode Aktif: Material Design 3</span>
+        <h1>Portal Resmi <span>GenixWeb</span> Hub.</h1>
+        <p>
+          Semua tautan resmi komunitas, media sosial, game Roblox, dan portal utama <strong>genixweb.com</strong> dalam satu halaman dengan 3 pilihan gaya visual.
+        </p>
+        <div class="btn-group">
+          <a href="https://genixweb.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Kunjungi genixweb.com ↗
+          </a>
+          <a href="#tautan" class="btn btn-secondary">Lihat 6 Tautan</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="stat-box">
+          <div class="stat-value">genixweb.com</div>
+          <div>Website Utama Resmi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">genixweb.cuy</div>
+          <div>Portal Alternatif / Komunitas</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>★ genixweb.com</span>
+      <span>★ genixweb.cuy</span>
+      <span>★ TikTok Official</span>
+      <span>★ Roblox Community</span>
+      <span>★ Instagram</span>
+      <span>★ Discord Server</span>
+      <span>★ genixweb.com</span>
+      <span>★ genixweb.cuy</span>
+      <span>★ TikTok Official</span>
+      <span>★ Roblox Community</span>
+    </div>
+  </div>
+
+  <!-- 6 LINK CARDS SECTION -->
+  <section class="container" id="tautan">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Tautan Resmi &amp; Komunitas</h2>
+        <p style="color: var(--text-muted);">Klik salah satu kartu di bawah ini untuk langsung menuju platform tujuan.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <!-- CARD 1: WEBSITE RESMI (.COM) -->
+      <a href="https://genixweb.com" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <span class="card-tag">Official Web</span>
+          </div>
+          <h3>GenixWeb Utama</h3>
+          <p>Akses situs resmi utama kami untuk portofolio, proyek web, layanan, dan dokumentasi lengkap.</p>
+        </div>
+        <div class="card-footer">
+          <span>genixweb.com</span>
+          <span>Buka ↗</span>
+        </div>
+      </a>
+
+      <!-- CARD 2: PORTAL ALTERNATIF (.CUY) -->
+      <a href="http://genixweb.cuy" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+            </div>
+            <span class="card-tag">Portal Santai</span>
+          </div>
+          <h3>GenixWeb Cuy</h3>
+          <p>Link portal komunitas, showcase eksperimen kode, dan akses cepat menuju proyek lokal GenixWeb.</p>
+        </div>
+        <div class="card-footer">
+          <span>genixweb.cuy</span>
+          <span>Buka ↗</span>
+        </div>
+      </a>
+
+      <!-- CARD 3: TIKTOK -->
+      <a href="https://www.tiktok.com/@genixweb" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .595.048.88.14V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>
+            </div>
+            <span class="card-tag">Video Pendek</span>
+          </div>
+          <h3>TikTok Official</h3>
+          <p>Tonton konten tips coding, showcase animasi motion graphic, dan klip seru harian kami.</p>
+        </div>
+        <div class="card-footer">
+          <span>@genixweb</span>
+          <span>Follow ↗</span>
+        </div>
+      </a>
+
+      <!-- CARD 4: ROBLOX -->
+      <a href="https://www.roblox.com/groups/0000000/GenixWeb" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5.4 2L2 18.6 18.6 22 22 5.4 5.4 2zm8.7 12.1l-4.2-1 1-4.2 4.2 1-1 4.2z"/></svg>
+            </div>
+            <span class="card-tag">Game &amp; Mabar</span>
+          </div>
+          <h3>Roblox Community</h3>
+          <p>Gabung grup Roblox GenixWeb, mainkan map buatan kami, dan ikut jadwal mabar bareng komunitas.</p>
+        </div>
+        <div class="card-footer">
+          <span>roblox.com/genixweb</span>
+          <span>Mainkan ↗</span>
+        </div>
+      </a>
+
+      <!-- CARD 5: INSTAGRAM -->
+      <a href="https://www.instagram.com/genixweb" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </div>
+            <span class="card-tag">Galeri &amp; Info</span>
+          </div>
+          <h3>Instagram</h3>
+          <p>Lihat feed desain UI/UX, update rilis template terbaru, dan pengumuman event di Story.</p>
+        </div>
+        <div class="card-footer">
+          <span>@genixweb</span>
+          <span>Lihat IG ↗</span>
+        </div>
+      </a>
+
+      <!-- CARD 6: DISCORD -->
+      <a href="https://discord.gg/genixweb" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div>
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            </div>
+            <span class="card-tag">Komunitas</span>
+          </div>
+          <h3>Discord Server</h3>
+          <p>Ngobrol langsung, diskusi coding, cari teman mabar Roblox, dan dapatkan info update terbaru.</p>
+        </div>
+        <div class="card-footer">
+          <span>discord.gg/genixweb</span>
+          <span>Join Server ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="dev-status" id="reload-status">
+        <span class="status-dot"></span>
+        <span>Status: Menunggu pengecekan mode...</span>
+      </div>
+      <p>&copy; 2026 GenixWeb (genixweb.com &bull; genixweb.cuy) — Multi-Theme Template</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       9. JAVASCRIPT: TEMA, MANUAL RESTART & REAL-TIME AUTO-RELOAD
+       ===================================================================== -->
+  <script>
+    const htmlEl = document.documentElement;
+    const buttons = document.querySelectorAll('[data-set-theme]');
+    const themeLabel = document.getElementById('theme-label');
+    const restartBtn = document.getElementById('manual-restart');
+    const reloadStatusEl = document.getElementById('reload-status');
+
+    const labelMap = {
+      material: 'Mode Aktif: Material Design 3',
+      brutalist: 'Mode Aktif: Brutalist Kontras',
+      motion: 'Mode Aktif: Motion Graphic'
+    };
+
+    function applyTheme(themeName) {
+      htmlEl.setAttribute('data-theme', themeName);
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+      if (themeLabel && labelMap[themeName]) {
+        themeLabel.textContent = labelMap[themeName];
+      }
+      localStorage.setItem('selected-theme', themeName);
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+    });
+
+    const savedTheme = localStorage.getItem('selected-theme') || 'material';
+    applyTheme(savedTheme);
+
+    // ---------------------------------------------------------------------
+    // FITUR 1: TOMBOL MANUAL RESTART (Hard Refresh & Reset Cache Tema)
+    // ---------------------------------------------------------------------
+    restartBtn.addEventListener('click', () => {
+      localStorage.removeItem('selected-theme');
+      const cleanUrl = window.location.pathname + '?restart=' + Date.now();
+      window.location.replace(cleanUrl);
+    });
+
+    // ---------------------------------------------------------------------
+    // FITUR 2: REAL-TIME AUTO-RELOAD (Saat file code di-save di Localhost)
+    // Ubah ENABLE_AUTO_RELOAD = false jika sudah di-upload ke genixweb.com
+    // ---------------------------------------------------------------------
+    const ENABLE_AUTO_RELOAD = true;
+    const CHECK_INTERVAL_MS = 1200; // Cek perubahan file setiap 1.2 detik
+    let lastHtmlSnapshot = null;
+
+    const isLocalServer =
+      window.location.protocol.startsWith('http') &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    if (ENABLE_AUTO_RELOAD && isLocalServer) {
+      reloadStatusEl.innerHTML = '<span class="status-dot"></span><span>Real-Time Watcher: Aktif (Auto-Reload saat file disimpan)</span>';
+
+      async function watchFileChanges() {
+        try {
+          const response = await fetch(window.location.pathname + '?_watch=' + Date.now(), {
+            cache: 'no-store'
+          });
+          if (!response.ok) return;
+          const currentHtml = await response.text();
+
+          if (lastHtmlSnapshot === null) {
+            lastHtmlSnapshot = currentHtml;
+          } else if (lastHtmlSnapshot !== currentHtml) {
+            // File index.html berubah (misal warna/teks diganti) -> Restart otomatis!
+            window.location.reload();
+          }
+        } catch (err) {
+          // Diamkan jika koneksi lokal terputus sementara
+        }
+      }
+
+      setInterval(watchFileChanges, CHECK_INTERVAL_MS);
+    } else if (window.location.protocol === 'file:') {
+      reloadStatusEl.innerHTML = '<span class="status-dot" style="background:#F59E0B;"></span><span>Mode File Lokal (Gunakan Live Server untuk Auto-Reload, atau klik ↻ Restart)</span>';
+    } else {
+      reloadStatusEl.innerHTML = '<span class="status-dot"></span><span>Mode Online: genixweb.com</span>';
+    }
+  </script>
+
+</body>
+</html>
